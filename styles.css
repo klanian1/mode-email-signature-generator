@@ -98,7 +98,6 @@ a:hover { text-decoration: underline; text-underline-offset: 4px; }
   width: 100%;
   margin: 0 auto;
   align-items: start;
-  flex: 1;
 }
 
 /* ── Form card ──────────────────────────────────────────── */
@@ -120,8 +119,7 @@ a:hover { text-decoration: underline; text-underline-offset: 4px; }
   transition: opacity var(--dur-fast);
 }
 
-.field label,
-.segment-label {
+.field label {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.12em;
@@ -148,59 +146,6 @@ a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .field-error {
   font-size: 12px;
   color: var(--mode-signal-red);
-}
-
-.optional-link.links-disabled { opacity: 0.4; }
-
-/* ── Segmented controls ─────────────────────────────────── */
-
-.segment-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.segment-group.bordered {
-  border-top: 1px solid #232323;
-  padding-top: 20px;
-}
-
-.segment-row { display: flex; gap: 8px; }
-
-/* Six concepts: three across, the two wider Deloitte variants, then 06 full width. */
-.segment-row.segment-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-}
-.segment-row.segment-grid .segment { grid-column: span 2; }
-.segment-row.segment-grid .segment:nth-child(n+4) { grid-column: span 3; }
-.segment-row.segment-grid .segment:nth-child(6) { grid-column: span 6; }
-
-.segment {
-  flex: 1;
-  cursor: pointer;
-  background: transparent;
-  border: 1px solid #2E2E2E;
-  color: #8A8F98;
-  border-radius: 8px;
-  padding: 11px 8px;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  transition: border-color var(--dur-fast), color var(--dur-fast);
-}
-
-.segment.selected {
-  border-color: var(--mode-green);
-  color: var(--mode-green);
-}
-
-.segment-hint {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #8A8F98;
 }
 
 /* ── Copy actions ───────────────────────────────────────── */
@@ -269,44 +214,174 @@ a:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 .btn-secondary:hover { border-color: #FFFFFF; }
 
-/* ── How-to accordion ───────────────────────────────────── */
-
-.how-block {
+.install-jump {
   border-top: 1px solid #232323;
   padding-top: 16px;
-}
-
-.how-toggle {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  color: var(--mode-green);
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.06em;
+  color: var(--mode-green);
+  text-decoration: none;
 }
 
-.how-steps {
+/* ── Install guide ──────────────────────────────────────── */
+
+.install {
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 8px clamp(20px, 4vw, 48px) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  scroll-margin-top: 24px;
+}
+
+.install-head {
+  border-top: 1px solid #232323;
+  padding-top: clamp(40px, 6vw, 64px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--mode-green);
+}
+
+.install-head h2 {
+  font-weight: 500;
+  font-size: clamp(26px, 3.2vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.install-head p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: #B9BDC4;
+  max-width: 60ch;
+  margin: 0;
+}
+
+.install-head p strong { color: #FFFFFF; font-weight: 600; }
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: start;
+  padding: 32px 0;
+  border-top: 1px solid #1A1A1F;
+}
+
+.step:first-child { border-top: none; padding-top: 0; }
+
+.step-text {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 14px;
 }
 
-.how-step {
-  display: flex;
-  gap: 12px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: #C7CAD1;
-}
-
-.how-step span:first-child {
+.step-num {
   font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--mode-green);
-  font-size: 12px;
-  padding-top: 2px;
+}
+
+.step h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.step p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #C7CAD1;
+  max-width: 52ch;
+  margin: 0;
+}
+
+.step p strong { color: #FFFFFF; font-weight: 600; }
+
+.step .step-note {
+  font-size: 13px;
+  color: #8A8F98;
+  border-left: 2px solid var(--mode-green);
+  padding-left: 12px;
+}
+
+.step .step-note strong { color: #C7CAD1; }
+
+.step-shot {
+  margin: 0;
+  background: #FFFFFF;
+  border: 1px solid #2A2A2A;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.step-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .step { grid-template-columns: 1fr; }
+}
+
+.install-rules {
+  background: #0A0A0A;
+  border: 1px solid #232323;
+  border-radius: 16px;
+  padding: clamp(20px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.install-rules h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.install-rules p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #C7CAD1;
+  max-width: 72ch;
+  margin: 0;
+}
+
+.install-footnote {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  color: #565B64;
+  margin: -16px 0 0;
 }
 
 /* ── Preview panel ──────────────────────────────────────── */
@@ -362,11 +437,4 @@ a:hover { text-decoration: underline; text-underline-offset: 4px; }
   font-size: 14px;
   color: #333333;
   margin: 0 0 16px;
-}
-
-.preview-footnote {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  color: #565B64;
 }

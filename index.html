@@ -12,7 +12,7 @@
 
   <header class="page-header">
     <h1>Mode.Inc email signature generator</h1>
-    <p>Fill in your details, pick a concept, copy, and paste into Gmail. <br>Dark and clear versions of each.</p>
+    <p>Fill in your details, copy your signature, then follow the steps below to add it to Gmail.</p>
   </header>
 
   <main class="layout">
@@ -21,61 +21,32 @@
 
       <div class="field">
         <label for="f-name">Full name *</label>
-        <input id="f-name" data-field="name" placeholder="Gaston Klanian" autocomplete="name">
+        <input id="f-name" data-field="name" placeholder="First Last" autocomplete="name">
         <div class="field-error" id="err-name" hidden></div>
       </div>
 
       <div class="field">
         <label for="f-title">Job title *</label>
-        <input id="f-title" data-field="title" placeholder="Head of AI" autocomplete="organization-title">
+        <input id="f-title" data-field="title" placeholder="Your job title" autocomplete="organization-title">
         <div class="field-error" id="err-title" hidden></div>
       </div>
 
       <div class="field">
         <label for="f-email">Email *</label>
-        <input id="f-email" data-field="email" placeholder="gaston@mode.inc" autocomplete="email" inputmode="email">
+        <input id="f-email" data-field="email" placeholder="firstname.lastname@mode.inc" autocomplete="email" inputmode="email">
         <div class="field-error" id="err-email" hidden></div>
       </div>
 
       <div class="field optional-link">
-        <label for="f-linkedin">LinkedIn URL · optional <span class="links-note"></span></label>
-        <input id="f-linkedin" data-field="linkedin" placeholder="linkedin.com/in/gaston">
+        <label for="f-linkedin">LinkedIn URL · optional</label>
+        <input id="f-linkedin" data-field="linkedin" placeholder="linkedin.com/in/yourname">
         <div class="field-error" id="err-linkedin" hidden></div>
       </div>
 
       <div class="field optional-link">
-        <label for="f-calendar">Calendar booking link · optional <span class="links-note"></span></label>
-        <input id="f-calendar" data-field="calendar" placeholder="cal.com/gaston">
+        <label for="f-calendar">Calendar booking link · optional</label>
+        <input id="f-calendar" data-field="calendar" placeholder="cal.com/yourname">
         <div class="field-error" id="err-calendar" hidden></div>
-      </div>
-
-      <div class="segment-group bordered">
-        <div class="segment-label">Concept</div>
-        <div class="segment-row segment-grid" role="radiogroup" aria-label="Concept">
-          <button type="button" class="segment" data-concept="01">01 · Minimal</button>
-          <button type="button" class="segment" data-concept="02">02 · Mission</button>
-          <button type="button" class="segment" data-concept="03">03 · Values</button>
-          <button type="button" class="segment" data-concept="04">04 · Values&#8202;+&#8202;Deloitte</button>
-          <button type="button" class="segment" data-concept="05">05 · Mission&#8202;+&#8202;Deloitte</button>
-          <button type="button" class="segment" data-concept="06">06 · Mission&#8202;+&#8202;Deloitte NA</button>
-        </div>
-      </div>
-
-      <div class="segment-group">
-        <div class="segment-label">Logo position</div>
-        <div class="segment-row" role="radiogroup" aria-label="Logo position">
-          <button type="button" class="segment" data-logo="top">Top</button>
-          <button type="button" class="segment" data-logo="bottom">Bottom</button>
-        </div>
-      </div>
-
-      <div class="segment-group">
-        <div class="segment-label">Theme</div>
-        <div class="segment-row" role="radiogroup" aria-label="Theme">
-          <button type="button" class="segment" data-theme="clear">Clear</button>
-          <button type="button" class="segment" data-theme="dark">Dark</button>
-        </div>
-        <div class="segment-hint">Dark renders best in Gmail; may look off in Outlook and dark-mode clients.</div>
       </div>
 
       <div class="copy-block">
@@ -86,21 +57,12 @@
         <div class="field-error" id="copy-blocked" hidden>Fix the required fields above to copy.</div>
       </div>
 
-      <div class="how-block">
-        <button type="button" class="how-toggle" id="how-toggle" aria-expanded="false">+ How to install in Gmail</button>
-        <div class="how-steps" id="how-steps" hidden>
-          <div class="how-step"><span>01</span><span>In Gmail, open the gear menu and choose See all settings.</span></div>
-          <div class="how-step"><span>02</span><span>Under General, scroll to Signature and select Create new.</span></div>
-          <div class="how-step"><span>03</span><span>Name it Mode, then paste the copied signature into the editor.</span></div>
-          <div class="how-step"><span>04</span><span>Under Signature defaults, set it for new emails and for replies.</span></div>
-          <div class="how-step"><span>05</span><span>Scroll to the bottom and Save changes.</span></div>
-        </div>
-      </div>
+      <a class="install-jump" href="#install">Next: install it in Gmail, step by step <span aria-hidden="true">&darr;</span></a>
 
     </section>
 
     <section class="preview-panel" aria-label="Preview">
-      <div class="preview-tag">Live preview · <span id="concept-tag"></span> · <span id="theme-tag"></span></div>
+      <div class="preview-tag">Live preview</div>
       <div class="gmail-mock">
         <div class="gmail-bar">New message</div>
         <div class="gmail-meta">To: <span>research@frontier.ai</span></div>
@@ -110,10 +72,94 @@
           <div id="signature-preview"></div>
         </div>
       </div>
-      <div class="preview-footnote">Copies as rich text · pastes straight into Gmail&rsquo;s signature box</div>
     </section>
 
   </main>
+
+  <section class="install" id="install" aria-labelledby="install-title">
+    <div class="install-head">
+      <div class="eyebrow">Install in Gmail</div>
+      <h2 id="install-title">Set up your signature in about two minutes.</h2>
+      <p><strong>Make sure you&rsquo;re using your computer, not your phone.</strong> The Gmail phone app has its own plain-text signature setting and can&rsquo;t show this design.</p>
+    </div>
+
+    <ol class="steps">
+
+      <li class="step">
+        <div class="step-text">
+          <div class="step-num">Step 1</div>
+          <h3>Copy your signature from this page</h3>
+          <p>Fill in your full name, job title and @mode.inc email above. Check the live preview, then click <strong>Copy signature</strong>. The button changes to &ldquo;Copied&rdquo; when it&rsquo;s on your clipboard.</p>
+          <p class="step-note">Use <strong>Copy signature</strong>, not Copy HTML. Copy HTML is only for people setting up other email apps.</p>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-text">
+          <div class="step-num">Step 2</div>
+          <h3>Open Gmail settings</h3>
+          <p>In Gmail, click the <strong>gear icon</strong> at the top right, then click <strong>See all settings</strong>.</p>
+        </div>
+        <figure class="step-shot"><img src="assets/install/01-settings-gear.png" width="1400" height="226" loading="lazy" alt="Gmail top bar with the gear-shaped settings icon circled"></figure>
+      </li>
+
+      <li class="step">
+        <div class="step-text">
+          <div class="step-num">Step 3</div>
+          <h3>Find the Signature section</h3>
+          <p>Stay on the <strong>General</strong> tab and scroll down until you reach <strong>Signature</strong>.</p>
+        </div>
+        <figure class="step-shot"><img src="assets/install/02-signature-section.png" width="1400" height="480" loading="lazy" alt="Gmail Settings, General tab, showing the Signature row with a Create new button"></figure>
+      </li>
+
+      <li class="step">
+        <div class="step-text">
+          <div class="step-num">Step 4</div>
+          <h3>Delete your old signature and create a new one</h3>
+          <p>If you already have a Mode signature, delete it with the <strong>trash icon</strong> next to its name. Then click <strong>+ Create new</strong>, name it <strong>Mode.Inc</strong> and click <strong>Create</strong>.</p>
+          <p class="step-note">Deleting the old one matters: otherwise Gmail can keep using it as your default.</p>
+        </div>
+        <figure class="step-shot"><img src="assets/install/03-create-new.png" width="1400" height="906" loading="lazy" alt="Gmail's Name new signature dialog with a name typed in and a Create button"></figure>
+      </li>
+
+      <li class="step">
+        <div class="step-text">
+          <div class="step-num">Step 5</div>
+          <h3>Paste it and make it your default</h3>
+          <p>Click inside the empty signature box and paste with <strong>&#8984;&nbsp;V</strong> on a Mac or <strong>Ctrl&nbsp;V</strong> on Windows. Your name and title are already in it, so don&rsquo;t retype anything.</p>
+          <p>Under <strong>Signature defaults</strong>, choose <strong>Mode.Inc</strong> for both <strong>For new emails use</strong> and <strong>On reply/forward use</strong>.</p>
+        </div>
+        <figure class="step-shot"><img src="assets/install/04-paste-and-defaults.png" width="1400" height="640" loading="lazy" alt="Gmail signature editor with a pasted signature, and the Signature defaults dropdowns highlighted"></figure>
+      </li>
+
+      <li class="step">
+        <div class="step-text">
+          <div class="step-num">Step 6</div>
+          <h3>Save changes</h3>
+          <p>Scroll to the very bottom of the settings page and click <strong>Save Changes</strong>.</p>
+          <p class="step-note">This is the step people miss. If you leave without saving, Gmail throws the new signature away.</p>
+        </div>
+        <figure class="step-shot"><img src="assets/install/05-save-changes.png" width="1400" height="593" loading="lazy" alt="Bottom of Gmail settings with the Save Changes button highlighted"></figure>
+      </li>
+
+      <li class="step">
+        <div class="step-text">
+          <div class="step-num">Step 7</div>
+          <h3>Send yourself a test</h3>
+          <p>Click <strong>Compose</strong>. Your signature should appear on its own and match the live preview above. If it doesn&rsquo;t, click the <strong>pen icon</strong> in the compose toolbar and pick <strong>Mode.Inc</strong>. Send the test to yourself to check the logo shows up.</p>
+        </div>
+        <figure class="step-shot"><img src="assets/install/06-test-compose.png" width="1400" height="329" loading="lazy" alt="Gmail compose toolbar with the signature menu open and a signature checked"></figure>
+      </li>
+
+    </ol>
+
+    <div class="install-rules">
+      <h3>Keep it standard</h3>
+      <p>Don&rsquo;t change the fonts, sizes or colors after pasting, so everyone at Mode.Inc sends the same signature. If your title changes, make a new one on this page and paste it over the old one instead of editing it by hand.</p>
+    </div>
+
+    <p class="install-footnote">Screenshots are from an earlier rollout, so the signature names and email addresses in them won&rsquo;t match yours.</p>
+  </section>
 
 </div>
 

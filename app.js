@@ -1,26 +1,20 @@
 // Mode.Inc email signature generator — UI wiring.
-// State + rendering for the form, segmented controls, live preview, and
-// clipboard actions. All signature HTML comes from signature.js (pure).
+// State + rendering for the form, live preview, and clipboard actions. All signature HTML comes from signature.js (pure).
 
 import { CONFIG, validate, generateSignature } from './signature.js';
 
+// The team standardized on one design: concept 05 (mission + Deloitte
+// accolade), logo on top, clear theme. The generator still supports the
+// other concepts; only this one is exposed.
+const DESIGN = { concept: '05', theme: 'clear', logoPos: 'top' };
+
 const state = {
   name: '', title: '', email: '', linkedin: '', calendar: '',
-  concept: '02', theme: 'clear', logoPos: 'top',
   touched: {}, attempted: false,
-  copied: '', howOpen: false,
+  copied: '',
 };
 
-const CONCEPT_TAGS = {
-  '01': 'Concept 01 · Super minimal',
-  '02': 'Concept 02 · Minimal with mission',
-  '03': 'Concept 03 · Company values',
-  '04': 'Concept 04 · Values + accolade',
-  '05': 'Concept 05 · Mission + accolade',
-  '06': 'Concept 06 · Mission + accolade NA',
-};
-
-const PREVIEW_DEFAULTS = { name: 'Gaston Klanian', title: 'Head of AI', email: 'gaston@mode.inc' };
+const PREVIEW_DEFAULTS = { name: 'First Last', title: 'Job Title', email: 'firstname.lastname@mode.inc' };
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -37,15 +31,14 @@ function config() {
   return Object.assign({}, CONFIG, {
     LOGO_URL_CLEAR: pick('logoClear', CONFIG.LOGO_URL_CLEAR),
     LOGO_URL_DARK: pick('logoDark', CONFIG.LOGO_URL_DARK),
-    LOGO_POSITION: state.logoPos,
+    LOGO_POSITION: DESIGN.logoPos,
   });
 }
 
 function data() {
   return {
     name: state.name, title: state.title, email: state.email,
-    linkedin: state.concept === '01' ? '' : state.linkedin,
-    calendar: state.concept === '01' ? '' : state.calendar,
+    linkedin: state.linkedin, calendar: state.calendar,
   };
 }
 
@@ -61,11 +54,11 @@ function previewData() {
 }
 
 function signatureHtml() {
-  return generateSignature(data(), state.concept, state.theme, config());
+  return generateSignature(data(), DESIGN.concept, DESIGN.theme, config());
 }
 
 function isValid() {
-  return Object.keys(validate(data(), state.concept)).length === 0;
+  return Object.keys(validate(data(), DESIGN.concept)).length === 0;
 }
 
 // ── Clipboard ─────────────────────────────────────────────
@@ -149,7 +142,7 @@ async function copyHtml() {
 // ── Rendering ─────────────────────────────────────────────
 
 function render() {
-  const errors = validate(data(), state.concept);
+  const errors = validate(data(), DESIGN.concept);
   const show = (k) => Boolean((state.touched[k] || state.attempted) && errors[k]);
   const valid = Object.keys(errors).length === 0;
 
@@ -159,39 +152,12 @@ function render() {
     el.hidden = !show(k);
   }
 
-  const linksDisabled = state.concept === '01';
-  for (const wrap of $$('.optional-link')) {
-    wrap.classList.toggle('links-disabled', linksDisabled);
-    wrap.querySelector('input').disabled = linksDisabled;
-    wrap.querySelector('.links-note').textContent = linksDisabled ? '· not on concept 01' : '';
-  }
-
-  for (const btn of $$('button[data-concept]')) {
-    btn.classList.toggle('selected', btn.dataset.concept === state.concept);
-    btn.setAttribute('aria-checked', String(btn.dataset.concept === state.concept));
-  }
-  for (const btn of $$('button[data-theme]')) {
-    btn.classList.toggle('selected', btn.dataset.theme === state.theme);
-    btn.setAttribute('aria-checked', String(btn.dataset.theme === state.theme));
-  }
-  for (const btn of $$('button[data-logo]')) {
-    btn.classList.toggle('selected', btn.dataset.logo === state.logoPos);
-    btn.setAttribute('aria-checked', String(btn.dataset.logo === state.logoPos));
-  }
-
   $('#copy-row').classList.toggle('invalid', !valid);
   $('#copy-blocked').hidden = !(state.attempted && !valid);
   $('#copy-rich span').textContent = state.copied === 'rich' ? 'Copied' : 'Copy signature';
   $('#copy-html span').textContent = state.copied === 'html' ? 'Copied' : 'Copy HTML';
 
-  $('#how-toggle').textContent = (state.howOpen ? '−' : '+') + ' How to install in Gmail';
-  $('#how-toggle').setAttribute('aria-expanded', String(state.howOpen));
-  $('#how-steps').hidden = !state.howOpen;
-
-  $('#concept-tag').textContent = CONCEPT_TAGS[state.concept];
-  $('#theme-tag').textContent = (state.theme === 'dark' ? 'Dark' : 'Clear') +
-    (state.logoPos === 'bottom' ? ' · Logo bottom' : '');
-  $('#signature-preview').innerHTML = generateSignature(previewData(), state.concept, state.theme, config());
+  $('#signature-preview').innerHTML = generateSignature(previewData(), DESIGN.concept, DESIGN.theme, config());
 }
 
 // ── Events ────────────────────────────────────────────────
@@ -209,18 +175,7 @@ for (const input of $$('input[data-field]')) {
   });
 }
 
-for (const btn of $$('button[data-concept]')) {
-  btn.addEventListener('click', () => { state.concept = btn.dataset.concept; render(); });
-}
-for (const btn of $$('button[data-theme]')) {
-  btn.addEventListener('click', () => { state.theme = btn.dataset.theme; render(); });
-}
-for (const btn of $$('button[data-logo]')) {
-  btn.addEventListener('click', () => { state.logoPos = btn.dataset.logo; render(); });
-}
-
 $('#copy-rich').addEventListener('click', copyRich);
 $('#copy-html').addEventListener('click', copyHtml);
-$('#how-toggle').addEventListener('click', () => { state.howOpen = !state.howOpen; render(); });
 
 render();

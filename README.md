@@ -1,7 +1,7 @@
 # Mode.Inc email signature generator
 
 Internal tool for generating on-brand Mode.Inc email signatures. Fill in your
-details, pick a concept and theme, copy, and paste into Gmail.
+details, copy, and follow the step-by-step Gmail install guide on the page.
 
 Implemented from the Claude Design prototype
 ([Mode Email Signature Generator](https://claude.ai/design/p/ff240943-096b-4714-b815-27d56559bac7))
@@ -18,7 +18,15 @@ python3 -m http.server 8907 --directory .
 
 Then open http://localhost:8907.
 
-## Concepts
+## Design
+
+The team standardized on **concept 05 (Mission + Deloitte), logo on top,
+clear theme**. That's the only design the page offers; it's set in the
+`DESIGN` constant at the top of `app.js`.
+
+The generator in `signature.js` still supports every concept, position and
+theme below, so switching or re-offering a choice is a change to `app.js` and
+`index.html` only.
 
 | Concept | Contents |
 |---|---|
@@ -41,10 +49,13 @@ mint on white) and **Dark** (black card, mint accent) themes.
   Table-based layout, inline styles only, web-safe fonts, no scripts — the hard
   constraints for email clients. Also exports `validate()` (required fields,
   `@mode.inc` address, no company name in job titles, URL checks).
-- `app.js` — UI wiring: state, validation display, segmented controls,
-  clipboard (async Clipboard API with `execCommand` fallback), live preview.
-- `index.html` / `styles.css` — the generator page on the Mode.Inc dark canvas.
+- `app.js` — UI wiring: state, validation display, clipboard (async Clipboard
+  API with `execCommand` fallback), live preview.
+- `index.html` / `styles.css` — the generator page and Gmail install guide on
+  the Mode.Inc dark canvas.
 - `assets/` — wordmark SVGs and the 500×122 PNG rasters embedded in signatures.
+- `assets/install/` — Gmail screenshots for the install guide, cropped from the
+  "Mode.inc Email Signature Instructions" deck.
 - `fonts/` — Manrope and JetBrains Mono variable TTFs (Google OFL).
 
 ## Before company-wide rollout
