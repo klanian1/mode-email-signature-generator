@@ -1,6 +1,12 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "mode-email-signature-generator.vercel.app" }],
+      "destination": "https://emailsig.mode.inc/",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "mode-email-signature-generator.vercel.app" }],
       "destination": "https://emailsig.mode.inc/:path*",
