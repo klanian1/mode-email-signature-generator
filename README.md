@@ -40,28 +40,49 @@ theme below, so switching or re-offering a choice is a change to `app.js` and
 Every concept also has a **logo position** toggle: the wordmark either opens
 the signature (top, default) or closes it (bottom).
 
-Each concept ships in **Clear** (light, violet accent per brand rule: never
-mint on white) and **Dark** (black card, mint accent) themes.
+Each concept ships in **Clear** (light, `#111111` near-black accent, which
+dark-mode mail apps invert to light; mint never goes on white, and the bright
+violet is reserved for Mode Mobile branding) and **Dark** (black card, mint
+accent) themes. This follows Kevin's "Option 1" recommendation (Dec 2026).
 
 ## Structure
 
 - `signature.js` — pure generator: `(data, concept, theme, config) -> email-safe HTML`.
   Table-based layout, inline styles only, web-safe fonts, no scripts — the hard
   constraints for email clients. Also exports `validate()` (required fields,
-  `@mode.inc` address, no company name in job titles, URL checks).
+  `@mode.inc` or `@modemobile.com` address, no company name in job titles,
+  URL checks).
 - `app.js` — UI wiring: state, validation display, clipboard (async Clipboard
   API with `execCommand` fallback), live preview.
 - `index.html` / `styles.css` — the generator page and Gmail install guide on
   the Mode.Inc dark canvas.
-- `assets/` — wordmark SVGs and the 500×122 PNG rasters embedded in signatures.
+- `assets/` — wordmarks embedded in signatures. `logo-2026-email.png`
+  (475×130, shown at 95×26) is the 2026 Mode.Inc email logo: black wordmark on
+  a mint badge, so it reads in light and dark mode. `logo-2026-email.svg` is
+  its source. The older 500×122 rasters (`logo-clear.png`, `logo-dark.png`)
+  stay because signatures already pasted into Gmail still load them.
 - `assets/install/` — Gmail screenshots for the install guide, cropped from the
   "Mode.inc Email Signature Instructions" deck.
 - `fonts/` — Manrope and JetBrains Mono variable TTFs (Google OFL).
 
-## Before company-wide rollout
+## Logo hosting
 
-The signature `<img>` wordmark points at `assets/logo-clear.png` /
-`assets/logo-dark.png` resolved against the page origin. Host those PNGs on a
-public CDN and update `CONFIG.LOGO_URL_*` in `signature.js` (or pass
-`?logoClear=…&logoDark=…` URL params; `none` forces the text-wordmark
-fallback) so the image resolves in recipients' inboxes.
+The signature `<img>` wordmark points at `CONFIG.LOGO_URL_*` in `signature.js`,
+resolved against the page the signature is copied from, which is always
+https://emailsig.mode.inc (see Deploy), so it loads from
+`https://emailsig.mode.inc/assets/…`. Never delete or overwrite a logo file that has
+shipped: signatures already in people's Gmail keep pointing at it. Add a new
+file and point `CONFIG` at it instead.
+
+For testing, pass `?logoClear=…&logoDark=…` URL params; `none` forces the
+text-wordmark fallback. Overrides render at the theme's `LOGO_SIZE_*`
+(95×26), so use an image with the same aspect ratio.
+
+## Deploy
+
+Hosted on Vercel at https://emailsig.mode.inc. Every push to `main` deploys
+automatically. `vercel.json` redirects the old
+`mode-email-signature-generator.vercel.app` address to emailsig.mode.inc, so
+there's one link and every copied signature points its logo at
+emailsig.mode.inc. Branch preview deployments use other hostnames and aren't
+redirected.

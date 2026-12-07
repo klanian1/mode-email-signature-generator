@@ -15,11 +15,18 @@ export const CONFIG = {
   ACCOLADE_06_AWARD: '#1 Fastest-Growing Software Company',
   ACCOLADE_06_EVENT: 'in North America, 2023 Deloitte Technology Fast 500\u2122',
   // Hosted <img> wordmarks (design-system logo, rasterized to PNG). If empty,
-  // falls back to the text wordmark (bold "m0de.inc", green zero, green underline).
-  // Replace with a public CDN URL before company-wide rollout so the image
-  // resolves in recipients' inboxes.
-  LOGO_URL_CLEAR: 'assets/logo-clear.png',
-  LOGO_URL_DARK: 'assets/logo-dark.png',
+  // falls back to the text wordmark (bold "m0de.inc", accent zero, accent underline).
+  // Relative paths resolve against the page the signature is copied from
+  // (normally https://emailsig.mode.inc), so the image loads in recipients'
+  // inboxes.
+  // 2026 Mode.Inc email logo: black wordmark on a mint rounded badge, so it
+  // reads in both light and dark mode mail apps. 475x130 PNG (5x) shown at
+  // 95x26. Older signatures still point at assets/logo-clear.png and
+  // logo-dark.png, so those files stay in place.
+  LOGO_URL_CLEAR: 'assets/logo-2026-email.png',
+  LOGO_SIZE_CLEAR: [95, 26],
+  LOGO_URL_DARK: 'assets/logo-2026-email.png',
+  LOGO_SIZE_DARK: [95, 26],
   // 'top' places the wordmark above the name block; 'bottom' closes the
   // signature with it instead.
   LOGO_POSITION: 'top',
@@ -39,7 +46,10 @@ const THEMES = {
     card: '',
     text: '#111111',
     muted: '#6B7280',
-    accent: '#6D28D9',
+    // Near-black accent: dark mode mail apps invert it to light, so the link
+    // and rail read on both backgrounds. The bright violet now belongs to
+    // Mode Mobile branding only, and mint never goes on white.
+    accent: '#111111',
     divider: '#E5E5E0',
   },
 };
@@ -82,8 +92,9 @@ export function validate(data, concept) {
   else if (/(^|[^a-z0-9])m[o0]de([^a-z0-9]|$)/i.test(title))
     errors.title = 'Job titles never include the company name.';
   if (!email) errors.email = 'Email is required.';
-  else if (!/^[A-Za-z0-9._%+-]+@mode\.inc$/i.test(email))
-    errors.email = 'Must be a @mode.inc address.';
+  // The new signature can go out from either domain while people move over.
+  else if (!/^[A-Za-z0-9._%+-]+@(mode\.inc|modemobile\.com)$/i.test(email))
+    errors.email = 'Must be a @mode.inc or @modemobile.com address.';
   if (concept !== '01') {
     if (linkedin && !isUrl(linkedin, 'linkedin.com'))
       errors.linkedin = 'Must be a linkedin.com URL.';
@@ -93,19 +104,22 @@ export function validate(data, concept) {
 }
 
 function wordmark(theme, t, config) {
-  const url = theme === 'dark' ? config.LOGO_URL_DARK : config.LOGO_URL_CLEAR;
+  const dark = theme === 'dark';
+  const url = dark ? config.LOGO_URL_DARK : config.LOGO_URL_CLEAR;
   if (url) {
     let abs = url;
     try { abs = new URL(url, (typeof document !== 'undefined' && document.baseURI) || undefined).href; } catch (e) {}
+    const [w, h] = (dark ? config.LOGO_SIZE_DARK : config.LOGO_SIZE_CLEAR) || [100, 24];
     return (
       '<img src="' + escapeHtml(abs) +
-      '" alt="mode.inc" width="100" height="24" style="display:block;border:0;outline:none;width:100px;height:24px;">'
+      '" alt="mode.inc" width="' + w + '" height="' + h +
+      '" style="display:block;border:0;outline:none;width:' + w + 'px;height:' + h + 'px;">'
     );
   }
   return (
-    '<span style="display:inline-block;border-bottom:2px solid #00FF9D;padding-bottom:1px;font-family:' + FONT +
+    '<span style="display:inline-block;border-bottom:2px solid ' + t.accent + ';padding-bottom:1px;font-family:' + FONT +
     ';font-size:17px;font-weight:bold;letter-spacing:0.3px;color:' + t.text +
-    ';">m<span style="color:#00FF9D;">0</span>de.inc</span>'
+    ';">m<span style="color:' + t.accent + ';">0</span>de.inc</span>'
   );
 }
 
@@ -237,13 +251,15 @@ export function generateSignature(data, concept, theme, config) {
     '<tr>' + cells + '</tr></table>';
 
   // Concepts carrying brand statements (values/mission footers) get the
-  // accent rail: mint on the dark card, violet on clear.
+  // accent rail: mint on the dark card, near-black on clear. min-width
+  // keeps narrow screens (phones) from squeezing the rail to nothing when a
+  // long non-wrapping links row needs the space.
   const railed = concept === '03' || concept === '04' || concept === '05' || concept === '06';
 
   if (theme === 'dark') {
     if (railed) {
       return shell(
-        '<td width="5" style="width:5px;background-color:#00FF9D;border-radius:14px 0 0 14px;font-size:0;line-height:0;">&nbsp;</td>' +
+        '<td width="5" style="width:5px;min-width:5px;background-color:' + t.accent + ';border-radius:14px 0 0 14px;font-size:0;line-height:0;">&nbsp;</td>' +
         '<td style="background-color:#000000;border-radius:0 14px 14px 0;padding:20px 24px;">' + inner + '</td>'
       );
     }
@@ -253,7 +269,7 @@ export function generateSignature(data, concept, theme, config) {
   }
   if (railed) {
     return shell(
-      '<td width="3" style="width:3px;background-color:#6D28D9;font-size:0;line-height:0;">&nbsp;</td>' +
+      '<td width="3" style="width:3px;min-width:3px;background-color:' + t.accent + ';font-size:0;line-height:0;">&nbsp;</td>' +
       '<td style="padding:2px 0 2px 18px;">' + inner + '</td>'
     );
   }
