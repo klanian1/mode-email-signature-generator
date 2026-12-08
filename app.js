@@ -14,7 +14,9 @@ const state = {
   copied: '',
 };
 
-const PREVIEW_DEFAULTS = { name: 'First Last', title: 'Job Title', email: 'firstname.lastname@mode.inc' };
+// No example domain for the email: most people are still on @modemobile.com,
+// and an @mode.inc example made it look like a new address was required.
+const PREVIEW_DEFAULTS = { name: 'First Last', title: 'Job Title', email: 'Work Email' };
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
